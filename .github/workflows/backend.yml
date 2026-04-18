@@ -1,0 +1,11 @@
+name: Backend CI
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - run: pip install -r apps/backend/requirements.txt
+      - run: python -m py_compile apps/backend/main.py
